@@ -72,7 +72,7 @@ def contact_modal(lang):
         return f"""
 <div class="modal-overlay" id="contactOverlay" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-    <button class="modal-close" id="contactClose" aria-label="Fermer">✕</button>
+    <button type="button" class="modal-close" id="contactClose" aria-label="Fermer">✕</button>
     <div id="contactFormWrap">
       <h3 id="contactTitle">{L['cta_generic']}</h3>
       <p class="sub">Décrivez-nous votre besoin, nous revenons vers vous rapidement.</p>
@@ -95,7 +95,7 @@ def contact_modal(lang):
     return f"""
 <div class="modal-overlay" id="contactOverlay" aria-hidden="true">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-    <button class="modal-close" id="contactClose" aria-label="Close">✕</button>
+    <button type="button" class="modal-close" id="contactClose" aria-label="Close">✕</button>
     <div id="contactFormWrap">
       <h3 id="contactTitle">{L['cta_generic']}</h3>
       <p class="sub">Tell us about your needs and we'll get back to you shortly.</p>
@@ -154,7 +154,7 @@ def nav_items(lang, base):
 def header(lang, base, current, lang_links):
     """lang_links: dict {'fr': relative href from this page, 'en': relative href}"""
     L = STR[lang]
-    nbase = "" if lang == "en" else base
+    nbase = base[3:] if lang == "en" else base
     items, drop, items2 = nav_items(lang, base)
     links_html = ""
     for href, label, key in items:
@@ -166,6 +166,7 @@ def header(lang, base, current, lang_links):
     for href, label, key in items2:
         cls = "link current" if key == current else "link"
         links_html += f'<a class="{cls}" href="{nbase}{href}">{label}</a>\n'
+    nav_label, burger_label = ("Main navigation", "Open menu") if lang == "en" else ("Navigation principale", "Ouvrir le menu")
     lang_sw = f"""<div class="lang-switch">
       <a href="{lang_links['fr']}" class="{'current' if lang=='fr' else ''}">FR</a>
       <a href="{lang_links['en']}" class="{'current' if lang=='en' else ''}">EN</a>
@@ -176,31 +177,33 @@ def header(lang, base, current, lang_links):
       <svg viewBox="0 0 440 610"><use href="#mark"/></svg>
       <span>INGENIOS</span>
     </a>
-    <nav class="menu" id="mainMenu" aria-label="Navigation principale">
+    <nav class="menu" id="mainMenu" aria-label="{nav_label}">
       {links_html}
       {lang_sw}
-      <a class="btn btn-primary btn-sm js-contact" href="#contact">{L['contact_cta']}</a>
+      <a class="btn btn-primary btn-sm js-contact" href="{nbase}contact.html">{L['contact_cta']}</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    <button type="button" class="burger" id="burger" aria-label="{burger_label}" aria-expanded="false"><span></span></button>
   </div>
 </header>"""
 
 
 def footer(lang, base):
     L = STR[lang]
-    nbase = "" if lang == "en" else base
+    nbase = base[3:] if lang == "en" else base
     if lang == "fr":
         useful = [("index.html", "Accueil"), ("expertise-audit-assistance-conseils/index.html", "Audit, Assistance & Conseils"),
                   ("expertise-technologie-digitale/index.html", "Technologie & Digital"), ("expertise-healthcare/index.html", "Healthcare"),
                   ("a-propos.html", "À propos"), ("realisations.html", "Réalisations"), ("contact.html", "Contact")]
-        heading_coord, heading_liens, heading_follow = "Coordonnées", "Liens utiles", "Suivez-nous"
+        heading_coord, heading_liens = "Coordonnées", "Liens utiles"
         rights = "© 2026 INGENIOS. Tous droits réservés."
+        tel_togo, tel_benin, call = "Tél. Togo", "Bénin", "Appel"
     else:
         useful = [("index.html", "Home"), ("audit-assistance-advisory.html", "Audit, Assistance & Advisory"),
                   ("technology-digital-transformation.html", "Technology & Digital"), ("healthcare.html", "Healthcare"),
                   ("about.html", "About"), ("works.html", "Track record"), ("contact.html", "Contact")]
-        heading_coord, heading_liens, heading_follow = "Contact details", "Useful links", "Follow us"
+        heading_coord, heading_liens = "Contact details", "Useful links"
         rights = "© 2026 INGENIOS. All rights reserved."
+        tel_togo, tel_benin, call = "Phone Togo", "Benin", "Call"
     useful_html = "".join(f'<li><a href="{nbase}{h}">{lbl}</a></li>' for h, lbl in useful)
     return f"""<footer class="site">
   <div class="wrap">
@@ -215,24 +218,15 @@ def footer(lang, base):
         <h4>{heading_coord}</h4>
         <ul>
           <li>{L['addr']}</li>
-          <li>Tel. Togo: <a href="tel:+22898912439">+228 98 91 24 39</a></li>
-          <li>Bénin: <a href="tel:+2290147736495">+229 01 47 73 64 95</a> (Appel&nbsp;&amp;&nbsp;WhatsApp)</li>
+          <li>{tel_togo}: <a href="tel:+22898912439">+228 98 91 24 39</a></li>
+          <li>{tel_benin}: <a href="tel:+2290147736495">+229 01 47 73 64 95</a> ({call}&nbsp;&amp;&nbsp;<a href="https://wa.me/2290147736495" target="_blank" rel="noopener">WhatsApp</a>)</li>
           <li><a href="mailto:contact@ingenios.com">contact@ingenios.com</a></li>
         </ul>
       </div>
       <div><h4>{heading_liens}</h4><ul>{useful_html}</ul></div>
-      <div>
-        <h4>{heading_follow}</h4>
-        <div class="socials">
-          <a href="#" aria-label="LinkedIn">in</a>
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg></a>
-        </div>
-      </div>
     </div>
     <div class="legal">
       <span>{rights}</span>
-      <nav aria-label="Informations légales"><a href="#">{L['legal1']}</a><a href="#">{L['legal2']}</a></nav>
     </div>
   </div>
 </footer>"""

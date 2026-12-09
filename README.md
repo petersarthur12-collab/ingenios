@@ -47,3 +47,11 @@ identiques à la maquette d'origine.
 - **Actualités** : vignettes d'articles en illustrations vectorielles originales (`assets/images/news-*.svg`, une par thème : RH, cybersécurité, santé numérique) ; « Insights » retiré de l'intitulé français.
 - **Pôle Audit (accueil)** : émoji 📚 à la place de l'icône balance (`pole_ico()` dans `build.py`).
 - Images fournies en capture d'écran : remplacer par des fichiers haute définition et libres de droits avant mise en ligne.
+
+## Finalisation de décembre 2026 (FR + EN)
+- **Régénération** : `python3 build.py` reconstruit les 58 pages (29 FR + 29 EN) à partir de `content.py` (contenus), `build.py` (gabarits communs FR/EN) et `generate.py` (en-tête, pied de page, modale).
+- **Structure EN** : chaque page FR a son équivalent EN (`en/<domaine>/<page>.html`) ; le sélecteur FR / EN renvoie vers la page équivalente.
+- **Pôle Audit, Assistance & Conseils** : 7 rubriques (Audit, Intérim, Recrutement, Formation, Évaluation, Coaching et Lobbying, Représentation) ; la page « Audit » regroupe les 4 types d'audit.
+- **Section « quatre acteurs »** : retirée à la demande du client.
+- **Formulaires** : `assets/main.js` > `FORM_ENDPOINT`. Vide = ouverture de la messagerie de l'utilisateur (mailto) ; renseigner l'URL d'un service (ex. Formspree) pour recevoir les messages directement.
+- **À fournir par INGENIOS** : mentions légales, politique de confidentialité, liens des réseaux sociaux, vrais articles d'actualités (liens retirés tant qu'ils n'existent pas).
